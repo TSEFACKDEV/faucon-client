@@ -1,0 +1,48 @@
+name: Deploy production — Web
+
+# Chaque push sur main déploie automatiquement la dernière version du site
+# sur le VPS de production (Contabo 77.216.226.166).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Déployer le web sur le VPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déploiement SSH (pull + build + reload PM2)
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          : "${VPS_HOST:?secret VPS_HOST manquant}"
+          : "${VPS_USER:?secret VPS_USER manquant}"
+          : "${VPS_SSH_KEY:?secret VPS_SSH_KEY manquant}"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/faucon_deploy"
+          chmod 600 "$HOME/.ssh/faucon_deploy"
+          ssh-keyscan -H "$VPS_HOST" >> "$HOME/.ssh/known_hosts" 2>/dev/null
+          ssh -i "$HOME/.ssh/faucon_deploy" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" 'bash /home/faucon/scripts/deploy-client.sh'
+
+      - name: Vérification post-déploiement
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 https://faucon.77.216.226.166.sslip.io/ || true)
+            if [ "$code" = "200" ]; then
+              echo "Web en ligne (HTTP $code)"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Web indisponible après déploiement"
+          exit 1
