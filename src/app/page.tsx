@@ -3,10 +3,10 @@ import LandingExperience from '@/components/landing/LandingExperience';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Faucon — Voir, surveiller, contrôler votre flotte',
+    absolute: 'Faucon — Suivi de conteneurs en temps réel',
   },
   description:
-    'Traceurs GPS, position temps réel, alertes terrain, historique des trajets et diagnostic à distance. La plateforme de télématique pensée pour les flottes du Cameroun et d’Afrique centrale.',
+    'Suivez vos conteneurs du port au dépôt : position temps réel, alerte d’arrachement du traceur, historique et reprise hors réseau. La plateforme de télématique pensée pour le Cameroun et l’Afrique centrale.',
   robots: { index: true, follow: true },
   alternates: { canonical: '/' },
 };

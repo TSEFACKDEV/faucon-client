@@ -108,17 +108,17 @@ export default function DeveloperSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="developpeurs" className="relative overflow-hidden bg-white py-24 md:py-32">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-100 to-transparent" />
+    <section id="developpeurs" className="relative overflow-hidden bg-[#050D1C] py-24 md:py-32">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
           <Reveal>
-            <SectionLabel>{tr('Pour les équipes techniques', 'For technical teams')}</SectionLabel>
-            <h2 className="mt-5 text-3xl font-bold tracking-[-0.04em] text-neutral-900 md:text-5xl">
+            <SectionLabel tone="white">{tr('Pour les équipes techniques', 'For technical teams')}</SectionLabel>
+            <h2 className="mt-5 text-3xl font-bold tracking-[-0.04em] text-white md:text-5xl">
               {tr('Branchez Faucon', 'Plug Faucon')}
-              <span className="block text-primary-600">{tr('dans vos propres outils.', 'into your own tools.')}</span>
+              <span className="block text-accent-300">{tr('dans vos propres outils.', 'into your own tools.')}</span>
             </h2>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-neutral-600 md:text-base">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-primary-100/65 md:text-base">
               {tr('ERP, back-office logistique, application métier, tableau de bord assurance : l’API propriétaire Faucon expose uniquement vos traceurs, leurs positions brutes, leurs alertes et leur état. Lecture seule, clé dédiée, données internes jamais exposées.', 'ERP, logistics back office, business app, insurance dashboard: the Faucon owner API exposes only your trackers, their raw positions, alerts and status. Read-only, dedicated key, internal data never exposed.')}
             </p>
 
@@ -126,13 +126,13 @@ export default function DeveloperSection() {
               {capabilities.map((item) => (
                 <div
                   key={item.title.fr}
-                  className="rounded-xl border border-neutral-100 bg-neutral-0/60 p-4"
+                  className="rounded-xl border border-white/10 bg-white/[0.04] p-4"
                 >
-                  <div className="flex items-center gap-2 text-primary-600">
+                  <div className="flex items-center gap-2 text-accent-300">
                     {item.icon}
-                    <p className="text-xs font-bold text-neutral-900">{tr(item.title.fr, item.title.en)}</p>
+                    <p className="text-xs font-bold text-white">{tr(item.title.fr, item.title.en)}</p>
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-neutral-600">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-primary-100/60">
                     {tr(item.text.fr, item.text.en)}
                   </p>
                 </div>
@@ -149,7 +149,7 @@ export default function DeveloperSection() {
               </Link>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-200 px-6 py-3.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-semibold text-primary-100/85 transition-colors hover:bg-white/10"
               >
                 {tr('Parler à un intégrateur', 'Talk to an integrator')}
               </a>
@@ -157,7 +157,7 @@ export default function DeveloperSection() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="overflow-hidden rounded-3xl border border-primary-100 bg-primary-900 shadow-[0_24px_70px_rgba(11,21,38,0.18)]">
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#061224] shadow-[0_24px_70px_rgba(0,0,0,0.4)]">
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-danger" />
