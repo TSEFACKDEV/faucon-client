@@ -28,8 +28,8 @@ export default function Logo({
       />
       {showWordmark && (
         <span
-          className={`font-bold tracking-[0.08em] ${tone === 'white' ? 'text-white' : 'text-[#002D72]'}`}
-          style={{ fontSize: size * 0.62 }}
+          className={`font-display font-bold tracking-[0.14em] ${tone === 'white' ? 'text-white' : 'text-primary-900'}`}
+          style={{ fontSize: size * 0.6 }}
         >
           FAUCON
         </span>

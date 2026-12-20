@@ -12,7 +12,7 @@ interface Props {
 // l'identité vient du texte, pas de la couleur (donc pas besoin d'une
 // palette catégorielle multi-teinte ni de sa validation CVD : une seule
 // teinte suffit, la longueur de la barre porte la comparaison).
-export default function CategoryBarChart({ data, color = '#0057FF', height = 220 }: Props) {
+export default function CategoryBarChart({ data, color = '#174A66', height = 220 }: Props) {
   const { tr } = useLanguage();
   return (
     <ResponsiveContainer width="100%" height={height}>

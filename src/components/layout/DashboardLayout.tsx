@@ -1,7 +1,7 @@
 'use client';
 import { ReactNode, useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { IoMenuOutline, IoCloudOfflineOutline } from 'react-icons/io5';
@@ -83,10 +83,10 @@ export default function DashboardLayout({ children }: Props) {
       <Sidebar />
 
       {/* Barre supérieure mobile : hamburger + marque */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-primary-800 to-primary-600 shadow-md">
+      <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-white/10 bg-[#061A28] px-4 py-3 lg:hidden">
         <button
           onClick={() => setMenuOpen(true)}
-          className="text-white/85 hover:text-white transition-colors p-1"
+          className="p-1 text-white/80 transition-colors hover:text-white"
           aria-label={tr('Ouvrir le menu', 'Open menu')}
         >
           <IoMenuOutline size={24} />
@@ -123,17 +123,7 @@ export default function DashboardLayout({ children }: Props) {
             </button>
           </div>
         )}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-          >
-            {children}
-          </motion.div>
-        </AnimatePresence>
+        <div key={pathname}>{children}</div>
       </main>
       <ToastContainer position="top-right" autoClose={4000} closeOnClick pauseOnHover theme="light" />
     </div>

@@ -38,10 +38,10 @@ export default function GrowthLineChart({ data }: Props) {
         <Line
           type="monotone"
           dataKey="total"
-          stroke="#0057FF"
+          stroke="#174A66"
           strokeWidth={2}
           dot={false}
-          activeDot={{ r: 4, fill: '#0057FF', stroke: '#FFFFFF', strokeWidth: 2 }}
+          activeDot={{ r: 4, fill: '#174A66', stroke: '#FFFFFF', strokeWidth: 2 }}
         />
       </LineChart>
     </ResponsiveContainer>

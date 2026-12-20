@@ -33,7 +33,7 @@ export default function BatteryBarChart({ data }: Props) {
         />
         <Bar dataKey="total" radius={[4, 4, 0, 0]} maxBarSize={40}>
           {data.map((entry) => (
-            <Cell key={entry.tranche} fill={COULEUR_PAR_TRANCHE[entry.tranche] ?? '#0057FF'} />
+            <Cell key={entry.tranche} fill={COULEUR_PAR_TRANCHE[entry.tranche] ?? '#174A66'} />
           ))}
         </Bar>
       </BarChart>

@@ -78,7 +78,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView({
   selectedId = null,
   onMarkerClick,
   route,
-  routeColor = '#0057FF',
+  routeColor = '#174A66',
   followId = null,
 }, ref) {
   const mapRef     = useRef<L.Map | null>(null);
@@ -152,7 +152,7 @@ const MapView = forwardRef<MapViewHandle, Props>(function MapView({
     markers.forEach((m) => {
       activeIds.add(m.id);
       const isSelected = m.id === selectedId;
-      const color = m.color ?? (isSelected ? '#0057FF' : '#00C2FF');
+      const color = m.color ?? (isSelected ? '#174A66' : '#2C9BA8');
       const pulse = m.pulse === true || m.id === followId;
       const icon  = createMarker(color, m.label, pulse);
       const latlng: L.LatLngTuple = [m.latitude, m.longitude];

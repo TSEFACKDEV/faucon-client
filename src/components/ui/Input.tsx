@@ -13,7 +13,7 @@ const Input = forwardRef<HTMLInputElement, Props>(
     return (
       <div className="flex flex-col gap-1.5 w-full">
         {label && (
-          <label className="text-xs font-semibold text-neutral-600 uppercase tracking-wide">
+          <label className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-600">
             {label}
           </label>
         )}
@@ -27,13 +27,13 @@ const Input = forwardRef<HTMLInputElement, Props>(
             ref={ref}
             {...props}
             className={`
-              w-full bg-white border border-neutral-100 rounded-[10px]
-              py-2.5 text-sm text-neutral-900 placeholder:text-neutral-500
-              focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/10
-              transition-all duration-150
-              ${leftIcon ? 'pl-10' : 'pl-4'}
-              ${rightIcon ? 'pr-10' : 'pr-4'}
-              ${error ? 'border-danger-strong focus:border-danger-strong focus:ring-danger-strong/10' : ''}
+              w-full bg-white border border-neutral-200 rounded-[2px]
+              py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400
+              focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600
+              transition-colors duration-150
+              ${leftIcon ? 'pl-10' : 'pl-3.5'}
+              ${rightIcon ? 'pr-10' : 'pr-3.5'}
+              ${error ? 'border-danger focus:border-danger focus:ring-danger' : ''}
               ${className}
             `}
           />

@@ -108,8 +108,8 @@ export default function DeveloperSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="developpeurs" className="relative overflow-hidden bg-[#050D1C] py-24 md:py-32">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+    <section id="developpeurs" className="relative overflow-hidden bg-[#04101f] py-24 md:py-32">
+      <div className="absolute inset-x-0 top-0 h-px bg-white/10" />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
           <Reveal>
@@ -118,7 +118,7 @@ export default function DeveloperSection() {
               {tr('Branchez Faucon', 'Plug Faucon')}
               <span className="block text-accent-300">{tr('dans vos propres outils.', 'into your own tools.')}</span>
             </h2>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-primary-100/65 md:text-base">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/60 md:text-base">
               {tr('ERP, back-office logistique, application métier, tableau de bord assurance : l’API propriétaire Faucon expose uniquement vos traceurs, leurs positions brutes, leurs alertes et leur état. Lecture seule, clé dédiée, données internes jamais exposées.', 'ERP, logistics back office, business app, insurance dashboard: the Faucon owner API exposes only your trackers, their raw positions, alerts and status. Read-only, dedicated key, internal data never exposed.')}
             </p>
 
@@ -126,13 +126,13 @@ export default function DeveloperSection() {
               {capabilities.map((item) => (
                 <div
                   key={item.title.fr}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-4"
+                  className="rounded-[2px] border border-white/10 bg-[#07192a] p-4"
                 >
                   <div className="flex items-center gap-2 text-accent-300">
                     {item.icon}
                     <p className="text-xs font-bold text-white">{tr(item.title.fr, item.title.en)}</p>
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-primary-100/60">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-white/55">
                     {tr(item.text.fr, item.text.en)}
                   </p>
                 </div>
@@ -142,14 +142,14 @@ export default function DeveloperSection() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/developpeurs"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-600 to-accent-400 px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,87,255,0.24)] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center gap-2 rounded-[2px] bg-primary-600 px-6 py-3.5 text-sm font-bold text-white transition-colors"
               >
                 {tr('Lire la documentation API', 'Read the API documentation')}
                 <IoArrowForwardOutline className="transition-transform group-hover:translate-x-1" />
               </Link>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-semibold text-primary-100/85 transition-colors hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/15 px-6 py-3.5 text-sm font-semibold text-white/80 transition-colors hover:bg-white/[0.06]"
               >
                 {tr('Parler à un intégrateur', 'Talk to an integrator')}
               </a>
@@ -157,17 +157,17 @@ export default function DeveloperSection() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#061224] shadow-[0_24px_70px_rgba(0,0,0,0.4)]">
+            <div className="overflow-hidden rounded-[4px] border border-white/10 bg-[#061224]">
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-danger" />
                   <span className="h-2.5 w-2.5 rounded-full bg-gold-400" />
                   <span className="h-2.5 w-2.5 rounded-full bg-success" />
-                  <span className="ml-2 text-[10px] font-medium text-primary-100/50">
+                  <span className="ml-2 text-[10px] font-medium text-white/45">
                     api.faucon — quick start
                   </span>
                 </div>
-                <span className="rounded-full border border-accent-400/20 bg-accent-400/10 px-2 py-0.5 text-[9px] font-bold text-accent-300">
+                <span className="rounded-[2px] border border-accent-400/25 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-accent-200">
                   JSON · JWT
                 </span>
               </div>
@@ -178,10 +178,10 @@ export default function DeveloperSection() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActive(tab.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-t-lg px-3 py-2 text-[11px] font-semibold transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-t-[2px] px-3 py-2 text-[11px] font-semibold transition-colors ${
                       active === tab.id
                         ? 'bg-white/[0.08] text-white'
-                        : 'text-primary-100/45 hover:text-primary-100/80'
+                        : 'text-white/45 hover:text-primary-100/80'
                     }`}
                   >
                     {tab.icon}
@@ -195,7 +195,7 @@ export default function DeveloperSection() {
                 initial={reduce ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
-                className="max-h-[360px] overflow-auto p-5 text-[11px] leading-relaxed text-primary-100/85"
+                className="max-h-[360px] overflow-auto p-5 text-[11px] leading-relaxed text-white/80"
               >
                 <code>{samples[active]}</code>
               </motion.pre>
@@ -210,7 +210,7 @@ export default function DeveloperSection() {
                 ].map((endpoint) => (
                   <span
                     key={endpoint}
-                    className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[9px] text-primary-100/55"
+                    className="rounded-[2px] border border-white/10 bg-[#07192a] px-2 py-1 font-mono text-[9px] text-primary-100/55"
                   >
                     {endpoint}
                   </span>

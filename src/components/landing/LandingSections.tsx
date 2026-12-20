@@ -2,7 +2,6 @@
 
 import { FormEvent, ReactNode, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
   IoArrowForwardOutline,
   IoBatteryHalfOutline,
@@ -71,7 +70,7 @@ const problems = [
 export function ProblemSection() {
   const { t, tr } = useLanguage();
   return (
-    <section id="probleme" className="relative overflow-hidden bg-[#050D1C] py-24 md:py-32">
+    <section id="probleme" className="relative overflow-hidden bg-[#04101f] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <SectionLabel tone="white">{t('section.problem')}</SectionLabel>
@@ -88,27 +87,23 @@ export function ProblemSection() {
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {problems.map((item, index) => (
             <Reveal key={item.title.fr} delay={index * 0.08}>
-              <motion.article
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-                className="group h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur transition-colors hover:border-accent-300/30 hover:bg-white/[0.06]"
-              >
+              <article className="group h-full rounded-[3px] border border-white/10 bg-[#07192a] p-7 transition-colors hover:border-white/25 hover:bg-[#0a2135]">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-accent-400 text-xl text-white shadow-lg shadow-primary-600/20">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-[2px] border border-white/15 bg-white/[0.06] text-xl text-accent-200">
                     {item.icon}
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/20">
+                  <span className="font-mono text-[10px] font-medium tracking-[0.2em] text-white/25">
                     0{index + 1}
                   </span>
                 </div>
-                <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.18em] text-accent-300">
+                <p className="mt-6 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-accent-200">
                   {tr(item.tag.fr, item.tag.en)}
                 </p>
                 <h3 className="mt-2 text-lg font-bold tracking-tight text-white">
                   {tr(item.title.fr, item.title.en)}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-primary-100/65">{tr(item.text.fr, item.text.en)}</p>
-              </motion.article>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -173,7 +168,7 @@ const features = [
 export function SolutionSection() {
   const { t, tr } = useLanguage();
   return (
-    <section id="solution" className="relative bg-[#050D1C] py-24 md:py-32">
+    <section id="solution" className="relative bg-[#04101f] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
           <Reveal>
@@ -186,7 +181,7 @@ export function SolutionSection() {
               {t('solution.body')}
             </p>
 
-            <div className="mt-8 space-y-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            <div className="mt-8 space-y-3 rounded-[3px] border border-white/10 bg-[#07192a] p-5">
               {[
                 tr('Vue consolidée de tous les véhicules', 'Consolidated view of all vehicles'),
                 tr('Alertes compréhensibles, acquittables et historisées', 'Clear, acknowledgeable and historised alerts'),
@@ -212,8 +207,8 @@ export function SolutionSection() {
           <div className="grid gap-4 sm:grid-cols-2">
             {features.map((feature, index) => (
               <Reveal key={feature.title.fr} delay={index * 0.05}>
-                <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent-300/30 hover:bg-white/[0.06]">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-400/10 text-lg text-accent-300 ring-1 ring-white/10">
+                <div className="group h-full rounded-[3px] border border-white/10 bg-[#07192a] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#0a2135]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-white/10 bg-white/[0.04] text-lg text-accent-200 ring-1 ring-white/10">
                     {feature.icon}
                   </div>
                   <h3 className="mt-4 text-sm font-bold text-white">{tr(feature.title.fr, feature.title.en)}</h3>
@@ -272,8 +267,8 @@ const opportunities = [
 export function OpportunitySection() {
   const { t, tr } = useLanguage();
   return (
-    <section id="marche" className="relative overflow-hidden bg-[#050D1C] py-24 md:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,rgba(0,87,255,0.14),transparent_70%)]" />
+    <section id="marche" className="relative overflow-hidden bg-[#04101f] py-24 md:py-32">
+      
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <SectionLabel tone="white">{t('section.opportunity')}</SectionLabel>
@@ -290,8 +285,8 @@ export function OpportunitySection() {
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {opportunities.map((item, index) => (
             <Reveal key={item.title.fr} delay={index * 0.06}>
-              <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-colors hover:border-accent-300/30">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-400/10 text-xl text-accent-300">
+              <div className="h-full rounded-[3px] border border-white/10 bg-[#07192a] p-6 transition-colors hover:border-white/25">
+                <div className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/10 bg-white/[0.04] text-xl text-accent-200">
                   {item.icon}
                 </div>
                 <h3 className="mt-5 text-base font-bold text-white">{tr(item.title.fr, item.title.en)}</h3>
@@ -302,9 +297,9 @@ export function OpportunitySection() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-white/10 bg-gradient-to-r from-primary-800/45 to-accent-500/10 p-6 md:flex-row md:items-center md:p-8">
+          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[3px] border border-white/10 bg-[#061826] p-6 md:flex-row md:items-center md:p-8">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] bg-primary-600 text-white">
                 <IoSparklesOutline size={20} />
               </div>
               <div>
@@ -318,7 +313,7 @@ export function OpportunitySection() {
             </div>
             <a
               href="#contact"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
+              className="inline-flex shrink-0 items-center gap-2 rounded-[2px] border border-white/15 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/[0.06]"
             >
               {tr('Échanger sur votre cas', 'Discuss your case')}
               <IoArrowForwardOutline />
@@ -388,10 +383,10 @@ export function InnovationSection() {
   return (
     <section
       id="innovation"
-      className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 py-24 text-white md:py-32"
+      className="relative overflow-hidden bg-[#061826] py-24 text-white md:py-32"
     >
       <div className="absolute inset-0 bg-blueprint opacity-[0.12]" />
-      <div className="pointer-events-none absolute -right-32 top-20 h-[420px] w-[420px] rounded-full bg-accent-500/15 blur-3xl" />
+      
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <SectionLabel tone="white">{t('section.innovation')}</SectionLabel>
@@ -407,7 +402,7 @@ export function InnovationSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-12 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur md:p-8">
+          <div className="mt-12 overflow-hidden rounded-[4px] border border-white/10 bg-[#07192a] p-5 md:p-8">
             <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
               <FlowNode icon={<IoHardwareChipOutline />} title={tr('Traceur', 'Tracker')} caption={tr('GPS · cap · capteurs', 'GPS · heading · sensors')} />
               <FlowArrow />
@@ -437,8 +432,8 @@ export function InnovationSection() {
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {innovations.map((item, index) => (
             <Reveal key={item.title.fr} delay={index * 0.05}>
-              <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-colors hover:border-accent-400/30 hover:bg-white/[0.06]">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-400/10 text-lg text-accent-300">
+              <div className="group h-full rounded-[3px] border border-white/10 bg-[#07192a] p-5 transition-colors hover:border-accent-400/30 hover:bg-[#0a2135]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-white/10 bg-white/[0.04] text-lg text-accent-200">
                   {item.icon}
                 </div>
                 <h3 className="mt-4 text-sm font-bold text-white">{tr(item.title.fr, item.title.en)}</h3>
@@ -462,8 +457,8 @@ function FlowNode({
   caption: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-primary-900/40 px-4 py-3.5">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-400/10 text-accent-300">
+    <div className="flex items-center gap-3 rounded-[3px] border border-white/10 bg-primary-900/40 px-4 py-3.5">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-white/10 bg-white/[0.04] text-accent-200">
         {icon}
       </div>
       <div className="min-w-0">
@@ -477,11 +472,7 @@ function FlowNode({
 function FlowArrow() {
   return (
     <div className="hidden items-center justify-center md:flex" aria-hidden="true">
-      <motion.span
-        className="h-px w-8 bg-gradient-to-r from-accent-400/20 via-accent-400 to-accent-400/20"
-        animate={{ opacity: [0.35, 1, 0.35] }}
-        transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-      />
+      <span className="h-px w-8 bg-accent-400/40" />
     </div>
   );
 }
@@ -530,7 +521,7 @@ const challenges = [
 export function ChallengeSection() {
   const { t, tr } = useLanguage();
   return (
-    <section id="defi" className="bg-[#050D1C] py-24 md:py-32">
+    <section id="defi" className="bg-[#04101f] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <SectionLabel tone="white">{t('section.challenge')}</SectionLabel>
@@ -548,14 +539,14 @@ export function ChallengeSection() {
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {challenges.map((item, index) => (
             <Reveal key={item.title.fr} delay={index * 0.06}>
-              <div className="flex h-full gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warning/15 text-lg text-amber-300">
+              <div className="flex h-full gap-4 rounded-[3px] border border-white/10 bg-[#07192a] p-6">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] bg-warning/15 text-lg text-amber-300">
                   {item.icon}
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-white">{tr(item.title.fr, item.title.en)}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-primary-100/65">{tr(item.text.fr, item.text.en)}</p>
-                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 text-[10px] font-bold text-emerald-300">
+                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-[2px] bg-success/15 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-emerald-300">
                     <IoCheckmarkCircle size={12} />
                     {tr(item.answer.fr, item.answer.en)}
                   </p>
@@ -566,7 +557,7 @@ export function ChallengeSection() {
         </div>
 
         <Reveal delay={0.1}>
-          <p className="mt-8 rounded-xl border border-warning/25 bg-warning/10 px-5 py-4 text-xs leading-relaxed text-amber-200/85">
+          <p className="mt-8 rounded-[2px] border border-warning/25 bg-warning/10 px-5 py-4 text-xs leading-relaxed text-amber-200/85">
             <strong>{tr('Transparence', 'Transparency')} :</strong>{' '}
             {tr(
               'Faucon est un produit en construction active. Le diagnostic embarqué existe précisément pour rendre visibles les limites du terrain, plutôt que de les masquer derrière une promesse de disponibilité parfaite.',
@@ -583,14 +574,13 @@ export function ChallengeSection() {
 
 export function AmbitionSection() {
   const { t, tr } = useLanguage();
-  const reduce = useReducedMotion();
   return (
     <section
       id="ambition"
       className="relative overflow-hidden bg-primary-900 py-24 text-white md:py-32"
     >
       <div className="absolute inset-0 bg-blueprint opacity-[0.12]" />
-      <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-gold-400/10 blur-3xl" />
+      
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <Reveal>
@@ -624,23 +614,22 @@ export function AmbitionSection() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="relative mx-auto max-w-[520px] rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
+            <div className="relative mx-auto max-w-[520px] rounded-[4px] border border-white/10 bg-[#07192a] p-6">
               <div className="flex items-center justify-between">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-100/50">
                   {tr('Présence envisagée', 'Planned presence')}
                 </p>
-                <span className="rounded-full border border-gold-400/30 bg-gold-400/10 px-2.5 py-1 text-[9px] font-bold text-gold-300">
+                <span className="rounded-[2px] border border-gold-400/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-gold-300">
                   {tr('Cameroun · départ', 'Cameroon · starting point')}
                 </span>
               </div>
 
               <div className="relative mt-6 aspect-[5/4]">
-                <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_50%_50%,rgba(0,194,255,0.10),transparent_65%)]" />
                 <svg viewBox="0 0 400 320" className="h-full w-full" aria-hidden="true">
                   <defs>
                     <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#00C2FF" stopOpacity="0.22" />
-                      <stop offset="100%" stopColor="#00C2FF" stopOpacity="0" />
+                      <stop offset="0%" stopColor="#2C9BA8" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#2C9BA8" stopOpacity="0" />
                     </radialGradient>
                   </defs>
                   <circle cx="200" cy="160" r="128" fill="url(#globeGlow)" />
@@ -658,14 +647,14 @@ export function AmbitionSection() {
                     [230, 246, 'Libreville'],
                   ].map(([x, y, name]) => (
                     <g key={name as string}>
-                      <circle cx={x as number} cy={y as number} r="4" fill="#00C2FF" opacity="0.9" />
-                      <circle cx={x as number} cy={y as number} r="10" fill="#00C2FF" opacity="0.08" />
+                      <circle cx={x as number} cy={y as number} r="4" fill="#2C9BA8" opacity="0.9" />
+                      <circle cx={x as number} cy={y as number} r="10" fill="#2C9BA8" opacity="0.08" />
                       <text
                         x={(x as number) + 10}
                         y={(y as number) + 3}
                         fill="rgba(255,255,255,0.55)"
                         fontSize="8"
-                        fontFamily="Inter, sans-serif"
+                        fontFamily="Archivo, sans-serif"
                       >
                         {name}
                       </text>
@@ -673,20 +662,13 @@ export function AmbitionSection() {
                   ))}
                   <path
                     d="M178 132 C200 142 214 158 222 176 C232 194 246 218 284 232"
-                    stroke="#FFB000"
+                    stroke="#C9921F"
                     strokeWidth="1.5"
                     strokeDasharray="4 5"
                     fill="none"
                     opacity="0.8"
                   />
                 </svg>
-                {!reduce && (
-                  <motion.span
-                    className="absolute left-[55.5%] top-[55%] h-2 w-2 rounded-full bg-accent-300 shadow-[0_0_18px_rgba(0,194,255,0.9)]"
-                    animate={{ scale: [1, 2.4, 1], opacity: [0.9, 0.2, 0.9] }}
-                    transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                )}
               </div>
               <p className="mt-2 text-center text-[10px] text-primary-100/40">
                 {tr('Carte illustrative — les déploiements réels suivent les partenaires et le terrain.', 'Illustrative map — real deployments follow partners and field conditions.')}
@@ -720,7 +702,6 @@ function AmbitionStep({
           active ? 'border-gold-400 bg-gold-400' : 'border-white/25 bg-primary-900'
         }`}
       >
-        {active && <span className="absolute inset-0 animate-ping rounded-full bg-gold-400/40" />}
       </span>
       <div>
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-100/40">{label}</p>
@@ -763,8 +744,8 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#050D1C] py-24 md:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_10%,rgba(255,176,0,0.08),transparent_65%)]" />
+    <section id="contact" className="relative overflow-hidden bg-[#04101f] py-24 md:py-32">
+      
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
@@ -783,7 +764,7 @@ export function ContactSection() {
               <ContactLine icon={<IoCallOutline />} label={tr('Réponse', 'Response')} value={tr('Sous 48 h ouvrées', 'Within 48 business hours')} />
             </div>
 
-            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            <div className="mt-8 rounded-[3px] border border-white/10 bg-[#07192a] p-5">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent-300">
                 {tr('Déjà client ?', 'Already a customer?')}
               </p>
@@ -803,7 +784,7 @@ export function ContactSection() {
           <Reveal delay={0.08}>
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl md:p-8"
+              className="rounded-[4px] border border-white/10 bg-[#07192a] p-6 md:p-8"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={tr('Nom', 'Name')} name="name" placeholder={tr('Votre nom', 'Your name')} required />
@@ -820,12 +801,12 @@ export function ContactSection() {
                   name="message"
                   rows={4}
                   placeholder={tr('Type de véhicules, zones couvertes, problème principal…', 'Vehicle type, areas covered, main challenge…')}
-                  className="w-full resize-none rounded-xl border border-white/10 bg-[#04101f]/60 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-primary-100/30 focus:border-accent-400 focus:bg-[#04101f]"
+                  className="w-full resize-none rounded-[2px] border border-white/10 bg-[#04101f]/60 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-primary-100/30 focus:border-accent-300 focus:ring-1 focus:ring-accent-300"
                 />
               </div>
               <button
                 type="submit"
-                className="group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-6 py-4 text-sm font-bold text-primary-900 shadow-[0_12px_30px_rgba(255,176,0,0.24)] transition-transform hover:-translate-y-0.5"
+                className="group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-gold-400 px-6 py-4 text-sm font-bold text-primary-900 transition-colors"
               >
                 {tr('Demander ma démonstration', 'Request my demo')}
                 <IoArrowForwardOutline className="transition-transform group-hover:translate-x-1" />
@@ -834,7 +815,7 @@ export function ContactSection() {
                 {tr('L’envoi ouvre votre application mail avec les informations préremplies. Aucun message n’est stocké sur ce site.', 'Sending opens your email app with the information pre-filled. No message is stored on this site.')}
               </p>
               {status && (
-                <p className="mt-3 rounded-xl bg-success/15 px-4 py-3 text-center text-xs font-medium text-emerald-200">
+                <p className="mt-3 rounded-[2px] bg-success/15 px-4 py-3 text-center text-xs font-medium text-emerald-200">
                   {status}
                 </p>
               )}
@@ -870,7 +851,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-white/10 bg-[#04101f]/60 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-primary-100/30 focus:border-accent-400 focus:bg-[#04101f]"
+        className="w-full rounded-[2px] border border-white/10 bg-[#04101f]/60 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-primary-100/30 focus:border-accent-300 focus:ring-1 focus:ring-accent-300"
       />
     </div>
   );
@@ -889,7 +870,7 @@ function ContactLine({
 }) {
   const content = (
     <div className="flex items-center gap-3">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] text-accent-300 ring-1 ring-white/10">
+      <div className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#0a2135] text-accent-300 ring-1 ring-white/10">
         {icon}
       </div>
       <div>

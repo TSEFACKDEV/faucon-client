@@ -82,8 +82,8 @@ export default function Modal({ open, onClose, title, subtitle, children, wide =
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={`
               w-full ${wide ? 'max-w-2xl' : 'max-w-md'}
-              bg-white rounded-2xl shadow-[0_8px_40px_rgba(11,21,38,0.16)]
-              border border-neutral-100 max-h-[90vh] overflow-y-auto
+              bg-white rounded-[4px] shadow-[0_4px_24px_rgba(6,26,40,0.18)]
+              border border-neutral-200 max-h-[90vh] overflow-y-auto
             `}
             onClick={(e) => e.stopPropagation()}
           >
@@ -95,7 +95,7 @@ export default function Modal({ open, onClose, title, subtitle, children, wide =
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
+                className="p-1 rounded-[2px] text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 transition-colors"
                 aria-label="Fermer"
               >
                 <IoCloseOutline size={20} />

@@ -19,10 +19,8 @@ export default function LanguageToggle({ tone = 'light', className = '' }: Props
 
   return (
     <div
-      className={`inline-flex items-center rounded-full border p-0.5 ${
-        isDark
-          ? 'border-white/25 bg-white/10'
-          : 'border-neutral-200 bg-neutral-50'
+      className={`inline-flex items-center rounded-[2px] border p-0.5 ${
+        isDark ? 'border-white/20' : 'border-neutral-200 bg-white'
       } ${className}`}
       role="group"
       aria-label="Language"
@@ -35,14 +33,14 @@ export default function LanguageToggle({ tone = 'light', className = '' }: Props
             type="button"
             onClick={() => setLanguage(option.id)}
             aria-pressed={active}
-            className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors ${
+            className={`rounded-[1px] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.08em] transition-colors ${
               active
                 ? isDark
                   ? 'bg-white text-primary-900'
                   : 'bg-primary-600 text-white'
                 : isDark
-                  ? 'text-white/70 hover:text-white'
-                  : 'text-neutral-500 hover:text-neutral-800'
+                  ? 'text-white/55 hover:text-white'
+                  : 'text-neutral-500 hover:text-neutral-900'
             }`}
           >
             {option.label}

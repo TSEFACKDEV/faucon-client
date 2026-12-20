@@ -274,7 +274,7 @@ export default function TraceurDetailPage() {
       latitude: dernierPoint.latitude,
       longitude: dernierPoint.longitude,
       label: vehiculeLive.nom,
-      color: isOnline(vehiculeLive.derniereCommunication, vehiculeLive.niveauSignal, vehiculeLive.niveauBatterie) ? '#0057FF' : '#B91C1C',
+      color: isOnline(vehiculeLive.derniereCommunication, vehiculeLive.niveauSignal, vehiculeLive.niveauBatterie) ? '#174A66' : '#B91C1C',
     }];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vehiculeLive, dernierPoint, tick]);
@@ -391,7 +391,7 @@ export default function TraceurDetailPage() {
                   <MapView
                     markers={mapMarkers}
                     route={route}
-                    routeColor="#0057FF"
+                    routeColor="#174A66"
                     followId={follow ? vehiculeLive.id : null}
                   />
                 ) : (

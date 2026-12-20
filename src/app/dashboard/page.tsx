@@ -117,7 +117,7 @@ export default function DashboardPage() {
       latitude: v.latitude as number,
       longitude: v.longitude as number,
       label: v.nom,
-      color: online ? '#0057FF' : '#A8B4C9',
+      color: online ? '#174A66' : '#A8B4C9',
       // Halo pulsant sur les traceurs qui viennent de transmettre une trame
       // en temps réel.
       pulse: online && !!livePositions[v.id],
@@ -160,17 +160,14 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-semibold text-neutral-900 tracking-tight">{t('dashboard.title')}</h1>
           <p className="text-sm text-neutral-600 mt-1">{t('dashboard.subtitle')}</p>
         </div>
-        <div className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-neutral-100 shadow-[0_2px_10px_rgba(11,21,38,0.05)]">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
-          </span>
+        <div className="flex items-center gap-2 rounded-[3px] border border-neutral-200 bg-white px-3.5 py-2">
+          <span className="h-2 w-2 rounded-full bg-success" />
           <span className="text-xs font-semibold text-neutral-700">{t('dashboard.live')}</span>
         </div>
       </motion.div>
 
       {/* ── Stat cards ── */}
-      <motion.div variants={item} className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+      <motion.div variants={item} className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         <StatCard label={t('dashboard.users')} value={stats.totalUtilisateurs} icon={IoPeopleOutline} tone="primary" />
         <StatCard label={t('dashboard.trackers')} value={stats.totalVehicules} icon={IoHardwareChipOutline} tone="primary" />
         <StatCard label={t('dashboard.online')} value={stats.vehiculesEnLigne} icon={IoRadioOutline} tone="success" />
@@ -198,7 +195,7 @@ export default function DashboardPage() {
                   value={activeFollowId ?? '__all__'}
                   onChange={(e) => handleFollowChange(e.target.value === '__all__' ? null : e.target.value)}
                   disabled={vehiculesAvecPosition.length === 0}
-                  className="appearance-none pl-9 pr-8 py-2 text-sm font-medium text-neutral-900 bg-neutral-0 border border-neutral-100 rounded-[10px] cursor-pointer hover:border-primary-300 focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="appearance-none pl-9 pr-8 py-2 text-sm font-medium text-neutral-900 bg-neutral-0 border border-neutral-100 rounded-[2px] cursor-pointer hover:border-primary-300 focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <option value="__all__">{t('dashboard.all')}</option>
                   {vehiculesAvecPosition.map((v) => (
@@ -217,7 +214,7 @@ export default function DashboardPage() {
                   onClick={() => mapRef.current?.fitAll()}
                   disabled={vehiculesAvecPosition.length === 0}
                   title={tr('Recentrer sur tous les traceurs', 'Recenter on all trackers')}
-                  className="p-2 rounded-[10px] border border-neutral-100 text-neutral-600 hover:text-primary-600 hover:border-primary-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="p-2 rounded-[2px] border border-neutral-200 text-neutral-600 hover:text-primary-600 hover:border-primary-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <IoLocateOutline size={17} />
                 </button>
@@ -231,7 +228,7 @@ export default function DashboardPage() {
                 actuellement", ce qui a déjà induit en erreur (voir rapport). */}
             <MapView ref={mapRef} markers={mapMarkers} followId={activeFollowId} selectedId={activeFollowId} />
             {followedVehicule && (
-              <div className="absolute top-3 left-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur shadow-[0_4px_16px_rgba(11,21,38,0.12)] text-xs font-semibold text-primary-700">
+              <div className="absolute top-3 left-3 flex items-center gap-2 px-3 py-1.5 rounded-[2px] border border-neutral-200 bg-white text-xs font-semibold text-primary-700">
                 <IoLocateOutline size={13} />
                 {tr('Suivi', 'Following')} : {followedVehicule.nom}
               </div>
@@ -274,7 +271,7 @@ export default function DashboardPage() {
           <h2 className="text-base font-semibold text-neutral-900 mb-1">{t('dashboard.modes')}</h2>
           <p className="text-xs text-neutral-600 mb-3">{t('dashboard.allTrackers')}</p>
           <CategoryBarChart
-            color="#0057FF"
+            color="#174A66"
             data={stats.repartitionModes.map((m) => ({
               key: m.mode, label: getModeLabel(m.mode), total: m.total,
             }))}

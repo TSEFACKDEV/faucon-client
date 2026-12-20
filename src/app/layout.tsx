@@ -6,12 +6,12 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0057FF',
+  themeColor: '#061A28',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://faucon.77.216.226.166.sslip.io'
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://faucon.77.216.226.166.sslip.io:8443'
   ),
   title: {
     template: '%s | Faucon',

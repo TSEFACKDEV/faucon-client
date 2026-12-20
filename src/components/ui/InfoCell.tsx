@@ -1,6 +1,4 @@
 // Cellule d'information : un libellé en capitals au-dessus d'une valeur.
-// Utilisée pour les fiches de traçeur (état du traceur, configuration) —
-// le même rendu partout, plutôt qu'une classe inline à chaque fois.
 export default function InfoCell({
   label,
   value,
@@ -11,11 +9,11 @@ export default function InfoCell({
   mono?: boolean;
 }) {
   return (
-    <div className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2">
-      <div className="text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
+    <div className="rounded-[2px] border border-neutral-200 bg-neutral-0/60 px-3 py-2">
+      <div className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-500">
         {label}
       </div>
-      <div className={`text-sm font-semibold text-neutral-900 ${mono ? 'tabular-nums' : ''}`}>
+      <div className={`text-sm font-semibold text-neutral-900 ${mono ? 'font-mono tabular-nums' : ''}`}>
         {value}
       </div>
     </div>

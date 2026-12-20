@@ -8,7 +8,7 @@ export const easeOut = [0.22, 1, 0.36, 1] as const;
 export function Reveal({
   children,
   delay = 0,
-  y = 26,
+  y = 20,
   className = '',
 }: {
   children: ReactNode;
@@ -23,7 +23,7 @@ export function Reveal({
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.65, delay, ease: easeOut }}
+      transition={{ duration: 0.55, delay, ease: easeOut }}
     >
       {children}
     </motion.div>
@@ -55,13 +55,13 @@ export function SectionLabel({
 }) {
   return (
     <div
-      className={`inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] ${
-        tone === 'white' ? 'text-accent-300' : 'text-primary-600'
+      className={`inline-flex items-center gap-3 font-mono text-[10px] font-medium uppercase tracking-[0.2em] ${
+        tone === 'white' ? 'text-accent-200' : 'text-primary-600'
       }`}
     >
       <span
         className={`h-px w-6 ${
-          tone === 'white' ? 'bg-accent-300/70' : 'bg-primary-600/50'
+          tone === 'white' ? 'bg-accent-300/70' : 'bg-primary-600/60'
         }`}
       />
       {children}

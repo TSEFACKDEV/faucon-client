@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { ReactNode, useState } from 'react';
 import {
-  IoArrowBackOutline,
-  IoArrowForwardOutline,
   IoCheckmarkCircle,
   IoCodeSlashOutline,
   IoDocumentTextOutline,
@@ -14,7 +12,7 @@ import {
   IoShieldCheckmarkOutline,
   IoTerminalOutline,
 } from 'react-icons/io5';
-import Logo from '@/components/ui/Logo';
+import SiteHeader from '@/components/layout/SiteHeader';
 import CodeBlock from '@/components/developers/CodeBlock';
 import { useLanguage } from '@/i18n/LanguageProvider';
 
@@ -361,45 +359,19 @@ export default function ApiDocsExperience() {
 
   return (
     <div className="min-h-screen bg-white text-neutral-900">
-      <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/92 backdrop-blur-xl">
-        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 md:px-8">
-          <div className="flex items-center gap-4">
-            <Link href="/" aria-label={tr('Retour à l’accueil Faucon', 'Back to Faucon home')}>
-              <Logo tone="color" size={28} />
-            </Link>
-            <span className="hidden h-5 w-px bg-neutral-200 sm:block" />
-            <span className="hidden text-xs font-semibold text-neutral-500 sm:block">
-              {tr('API propriétaire · lecture seule', 'Owner API · read-only')}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-neutral-600 transition-colors hover:bg-neutral-50"
-            >
-              <IoArrowBackOutline /> Site
-            </Link>
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-primary-700"
-            >
-              {tr('Espace client', 'Client area')} <IoArrowForwardOutline />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-600 py-16 text-white md:py-20">
-        <div className="absolute inset-0 bg-blueprint opacity-[0.12]" />
+      <section className="relative overflow-hidden bg-[#061A28] py-16 text-white md:py-20">
+        <div className="absolute inset-0 bg-blueprint opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-300">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-accent-200">
             Faucon Owner API
           </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-[-0.045em] md:text-6xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold tracking-[-0.035em] md:text-6xl">
             {tr('Les données de vos traceurs.', 'Your trackers’ data.')}
-            <span className="block text-accent-300">{tr('Rien de plus.', 'Nothing more.')}</span>
+            <span className="block text-accent-200">{tr('Rien de plus.', 'Nothing more.')}</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-primary-100/80 md:text-base">
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">
             {tr('Une API en lecture seule pour récupérer l’état et les déplacements des traceurs que vous avez achetés, sans passer par l’application mobile. Votre clé ne donne accès qu’à vos véhicules et à aucune donnée interne Faucon.', 'A read-only API to retrieve the status and movements of the trackers you purchased, without using the mobile app. Your key only grants access to your vehicles and no internal Faucon data.')}
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
@@ -407,7 +379,7 @@ export default function ApiDocsExperience() {
               (item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold text-primary-100/80"
+                  className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white/65"
                 >
                   {item}
                 </span>
@@ -424,7 +396,7 @@ export default function ApiDocsExperience() {
               <a
                 key={id}
                 href={'#' + id}
-                className="block rounded-lg px-3 py-2 text-xs font-medium text-neutral-500 transition-colors hover:bg-primary-50 hover:text-primary-700"
+                className="block rounded-[2px] px-3 py-2 text-xs font-medium text-neutral-500 transition-colors hover:bg-primary-50 hover:text-primary-800"
               >
                 {label}
               </a>
@@ -475,19 +447,19 @@ export default function ApiDocsExperience() {
               <CodeBlock language="bash" title={tr('créer et utiliser une clé', 'create and use a key')} code={createKeyCurl} />
             </div>
 
-            <div className="mt-5 overflow-x-auto rounded-xl border border-neutral-100">
+            <div className="mt-5 overflow-x-auto rounded-[3px] border border-neutral-200">
               <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead>
                   <tr className="bg-neutral-50">
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Méthode', 'Method')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Chemin', 'Path')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Rôle', 'Role')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Auth', 'Auth')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Méthode', 'Method')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Chemin', 'Path')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Rôle', 'Role')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Auth', 'Auth')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {keyEndpointsList.map(([method, path, description, auth], index) => (
-                    <tr key={path + method} className={index % 2 === 0 ? 'bg-white' : 'bg-neutral-0/40'}>
+                    <tr key={path + method} className={index % 2 === 0 ? 'bg-white' : 'bg-neutral-0/60'}>
                       <td className="px-4 py-3"><MethodBadge method={method} /></td>
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-primary-800">{path}</td>
                       <td className="px-4 py-3 text-xs text-neutral-600">{description}</td>
@@ -509,19 +481,19 @@ export default function ApiDocsExperience() {
               {tr('Toutes les routes sous', 'All routes under')} <code>/owner</code>{tr(' sont en lecture seule, limitées à 120 requêtes par minute et par IP, et filtrées sur le propriétaire de la clé. Aucune route d’écriture n’est exposée : les commandes, la configuration et l’administration restent dans l’espace client sécurisé.', ' are read-only, limited to 120 requests per minute per IP, and filtered by the key owner. No write routes are exposed: commands, configuration and administration remain in the secure client area.')}
             </p>
 
-            <div className="mt-6 overflow-x-auto rounded-xl border border-neutral-100">
+            <div className="mt-6 overflow-x-auto rounded-[3px] border border-neutral-200">
               <table className="w-full min-w-[760px] border-collapse text-left">
                 <thead>
                   <tr className="bg-neutral-50">
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Méthode', 'Method')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Chemin', 'Path')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Description', 'Description')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Paramètres', 'Parameters')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Méthode', 'Method')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Chemin', 'Path')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Description', 'Description')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Paramètres', 'Parameters')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {endpoints.map(([method, path, description, params], index) => (
-                    <tr key={path + method} className={index % 2 === 0 ? 'bg-white' : 'bg-neutral-0/40'}>
+                    <tr key={path + method} className={index % 2 === 0 ? 'bg-white' : 'bg-neutral-0/60'}>
                       <td className="px-4 py-3"><MethodBadge method={method} /></td>
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-primary-800">{path}</td>
                       <td className="px-4 py-3 text-xs text-neutral-600">{description}</td>
@@ -533,7 +505,7 @@ export default function ApiDocsExperience() {
             </div>
 
             <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-neutral-100 p-5">
+              <div className="rounded-[3px] border border-neutral-200 p-5">
                 <p className="text-xs font-bold text-neutral-900">{tr('Paramètres', 'Parameters')} d’historique</p>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-neutral-600">
                   <li><code>date</code> — <code>YYYY-MM-DD</code>, {tr('jour calendaire Douala.', 'Douala calendar day.')}</li>
@@ -541,7 +513,7 @@ export default function ApiDocsExperience() {
                   <li>{tr('Maximum', 'Maximum')} <strong>10 000 {tr('positions', 'positions')}</strong> {tr('par appel.', 'per call.')}</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-neutral-100 p-5">
+              <div className="rounded-[3px] border border-neutral-200 p-5">
                 <p className="text-xs font-bold text-neutral-900">{tr('Paramètres d’alertes', 'Alert parameters')}</p>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-neutral-600">
                   <li><code>limit</code> — {tr('1 à 100, défaut 50.', '1 to 100, default 50.')}</li>
@@ -565,7 +537,7 @@ export default function ApiDocsExperience() {
               <JsonAccordion title={tr('Santé du traceur — GET …/health', 'Tracker health — GET …/health')} code={healthJson} />
             </div>
 
-            <div className="mt-6 rounded-xl border border-neutral-100 p-5">
+            <div className="mt-6 rounded-[3px] border border-neutral-200 p-5">
               <p className="text-xs font-bold text-neutral-900">{tr('Champs de position', 'Position fields')}</p>
               <div className="mt-3 grid gap-x-6 gap-y-2 text-xs text-neutral-600 sm:grid-cols-2">
                 {[
@@ -599,13 +571,13 @@ export default function ApiDocsExperience() {
               {tr('La clé API peut aussi ouvrir le canal temps réel, toujours en lecture seule. Après connexion, le client s’abonne aux identifiants de ses véhicules (maximum 50 par appel). Les événements réservés à l’exploitation Faucon ne sont jamais diffusés aux clients authentifiés par clé API.', 'The API key can also open the real-time channel, still read-only. After connecting, the client subscribes to its vehicle IDs (maximum 50 per call). Events reserved for Faucon operations are never sent to API-key clients.')}
             </p>
 
-            <div className="mt-6 overflow-x-auto rounded-xl border border-neutral-100">
+            <div className="mt-6 overflow-x-auto rounded-[3px] border border-neutral-200">
               <table className="w-full min-w-[700px] border-collapse text-left">
                 <thead>
                   <tr className="bg-neutral-50">
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Événement', 'Event')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Sens', 'Direction')}</th>
-                    <th className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{tr('Payload utile', 'Useful payload')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Événement', 'Event')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Sens', 'Direction')}</th>
+                    <th className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{tr('Payload utile', 'Useful payload')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -615,7 +587,7 @@ export default function ApiDocsExperience() {
                     ['alarm', tr('Serveur → client', 'Server → client'), 'id, vehiculeId, typeAlarme, latitude, longitude, horodatage'],
                     ['vehicle_mode', tr('Serveur → client', 'Server → client'), '{ vehiculeId, modeActuel }'],
                   ].map(([event, direction, payload], index) => (
-                    <tr key={event} className={index % 2 === 0 ? 'bg-white' : 'bg-neutral-0/40'}>
+                    <tr key={event} className={index % 2 === 0 ? 'bg-white' : 'bg-neutral-0/60'}>
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-primary-800">{event}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-[10px] font-semibold text-neutral-500">{direction}</td>
                       <td className="px-4 py-3 font-mono text-[10px] leading-relaxed text-neutral-600">{payload}</td>
@@ -647,10 +619,10 @@ export default function ApiDocsExperience() {
                   key={id}
                   type="button"
                   onClick={() => setCodeLanguage(id)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  className={`rounded-[2px] px-3.5 py-2 text-xs font-semibold transition-colors ${
                     codeLanguage === id
                       ? 'bg-primary-600 text-white'
-                      : 'bg-neutral-50 text-neutral-600 hover:bg-primary-50 hover:text-primary-700'
+                      : 'bg-neutral-50 text-neutral-600 hover:bg-primary-50 hover:text-primary-800'
                   }`}
                 >
                   {sample.label}
@@ -670,7 +642,7 @@ export default function ApiDocsExperience() {
           <section id="erreurs" className="scroll-mt-24">
             <SectionTitle icon={<IoShieldCheckmarkOutline />} eyebrow="07" title={tr('Erreurs & limites', 'Errors & limits')} />
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-neutral-100 p-5">
+              <div className="rounded-[3px] border border-neutral-200 p-5">
                 <p className="text-xs font-bold text-neutral-900">{tr('Codes HTTP', 'HTTP codes')}</p>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-neutral-600">
                   <li><code>200</code> — {tr('succès', 'success')}</li>
@@ -681,7 +653,7 @@ export default function ApiDocsExperience() {
                   <li><code>500</code> — {tr('erreur serveur, réessayer avec backoff', 'server error, retry with backoff')}</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-neutral-100 p-5">
+              <div className="rounded-[3px] border border-neutral-200 p-5">
                 <p className="text-xs font-bold text-neutral-900">{tr('Limites', 'Limits')}</p>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-neutral-600">
                   <li><code>/owner/*</code> : {tr('120 requêtes / minute / IP', '120 requests / minute / IP')}</li>
@@ -694,7 +666,7 @@ export default function ApiDocsExperience() {
               </div>
             </div>
 
-            <div className="mt-5 rounded-xl border border-neutral-100 p-5">
+            <div className="mt-5 rounded-[3px] border border-neutral-200 p-5">
               <p className="text-xs font-bold text-neutral-900">{tr('Stratégie recommandée', 'Recommended strategy')}</p>
               <div className="mt-3 grid gap-3 text-xs leading-relaxed text-neutral-600 md:grid-cols-3">
                 <div>
@@ -716,7 +688,7 @@ export default function ApiDocsExperience() {
           <section id="securite" className="scroll-mt-24">
             <SectionTitle icon={<IoShieldCheckmarkOutline />} eyebrow="08" title={tr('Sécurité', 'Security')} />
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl bg-neutral-0 p-5">
+              <div className="rounded-[3px] bg-neutral-0 p-5">
                 <p className="text-xs font-bold text-neutral-900">{tr('Bonnes pratiques', 'Best practices')}</p>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-neutral-600">
                   {[
@@ -734,7 +706,7 @@ export default function ApiDocsExperience() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl border border-danger/15 bg-danger-tint/40 p-5">
+              <div className="rounded-[3px] border border-danger/15 bg-danger-tint/60 p-5">
                 <p className="text-xs font-bold text-danger-strong">{tr('Interdit', 'Forbidden')}</p>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-neutral-700">
                   {[
@@ -745,7 +717,7 @@ export default function ApiDocsExperience() {
                     tr('Conserver une clé après le départ d’un collaborateur.', 'Keep a key after an employee leaves.'),
                   ].map((item) => (
                     <li key={item} className="flex gap-2">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-danger" />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 bg-danger" />
                       {item}
                     </li>
                   ))}
@@ -753,7 +725,7 @@ export default function ApiDocsExperience() {
               </div>
             </div>
 
-            <div className="mt-5 rounded-2xl border border-primary-100 bg-primary-50/60 p-6">
+            <div className="mt-5 rounded-[4px] border border-primary-100 bg-primary-50 p-6">
               <p className="text-sm font-bold text-neutral-900">{tr('Une question sur votre intégration ?', 'A question about your integration?')}</p>
               <p className="mt-2 max-w-2xl text-xs leading-relaxed text-neutral-600">
                 {tr('Écrivez à', 'Write to')}{' '}
@@ -767,7 +739,7 @@ export default function ApiDocsExperience() {
         </div>
       </div>
 
-      <footer className="border-t border-neutral-100 bg-neutral-0">
+      <footer className="border-t border-neutral-200 bg-neutral-0">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-neutral-500 md:flex-row md:items-center md:px-8">
           <p>© {new Date().getFullYear()} Faucon — {tr('API propriétaire', 'Owner API')}.</p>
           <div className="flex gap-5">
@@ -794,14 +766,14 @@ function SectionTitle({
   title: string;
 }) {
   return (
-    <div className="border-b border-neutral-100 pb-4">
-      <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary-600">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary-50 text-primary-600">
+    <div className="border-b border-neutral-200 pb-4">
+      <div className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-primary-600">
+        <span className="flex h-6 w-6 items-center justify-center rounded-[2px] bg-primary-50 text-primary-700">
           {icon}
         </span>
         {eyebrow}
       </div>
-      <h2 className="mt-3 text-2xl font-bold tracking-[-0.03em] text-neutral-900 md:text-3xl">
+      <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-neutral-900 md:text-3xl">
         {title}
       </h2>
     </div>
@@ -818,8 +790,8 @@ function InfoCard({
   mono?: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-neutral-100 bg-neutral-0/50 p-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">{label}</p>
+    <div className="rounded-[3px] border border-neutral-200 bg-white p-4">
+      <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{label}</p>
       <p className={`mt-1.5 break-all text-xs font-semibold text-neutral-900 ${mono ? 'font-mono' : ''}`}>
         {value}
       </p>
@@ -831,8 +803,8 @@ function StepList({ steps }: { steps: [string, string][] }) {
   return (
     <div className="mt-6 space-y-3">
       {steps.map(([title, text], index) => (
-        <div key={title} className="flex gap-4 rounded-xl border border-neutral-100 p-4">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-600 text-[11px] font-bold text-white">
+        <div key={title} className="flex gap-4 rounded-[3px] border border-neutral-200 p-4">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] bg-primary-600 font-mono text-[11px] font-medium text-white">
             {index + 1}
           </span>
           <div>
@@ -849,9 +821,9 @@ function Callout({ tone, children }: { tone: 'info' | 'warning'; children: React
   const styles =
     tone === 'warning'
       ? 'border-warning/20 bg-warning-tint/60 text-warning-strong'
-      : 'border-primary-100 bg-primary-50/60 text-primary-900';
+      : 'border-primary-100 bg-primary-50 text-primary-900';
   return (
-    <div className={`mt-5 rounded-xl border px-4 py-3 text-xs leading-relaxed ${styles}`}>
+    <div className={`mt-5 rounded-[3px] border px-4 py-3 text-xs leading-relaxed ${styles}`}>
       {children}
     </div>
   );
@@ -866,7 +838,7 @@ function MethodBadge({ method }: { method: string }) {
     DELETE: 'bg-danger-tint text-danger-strong',
   };
   return (
-    <span className={`rounded-md px-2 py-1 font-mono text-[10px] font-bold ${colors[method] ?? 'bg-neutral-100 text-neutral-600'}`}>
+    <span className={`rounded-[2px] px-2 py-1 font-mono text-[10px] font-bold ${colors[method] ?? 'bg-neutral-100 text-neutral-600'}`}>
       {method}
     </span>
   );
@@ -875,7 +847,7 @@ function MethodBadge({ method }: { method: string }) {
 function JsonAccordion({ title, code }: { title: string; code: string }) {
   const { tr } = useLanguage();
   return (
-    <details className="group rounded-xl border border-neutral-100 bg-white open:bg-neutral-0/20">
+    <details className="group rounded-[3px] border border-neutral-200 bg-white open:bg-neutral-0/60">
       <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5">
         <span className="text-xs font-bold text-neutral-900">{title}</span>
         <span className="text-[10px] font-semibold text-primary-600 group-open:hidden">{tr('Afficher', 'Show')}</span>

@@ -1,35 +1,49 @@
 @font-face {
-  font-family: 'PlusJakartaSans';
-  src: url('/fonts/PlusJakartaSans-400.ttf') format('truetype');
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'PlusJakartaSans';
-  src: url('/fonts/PlusJakartaSans-500.ttf') format('truetype');
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'PlusJakartaSans';
-  src: url('/fonts/PlusJakartaSans-600.ttf') format('truetype');
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-600.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'PlusJakartaSans';
-  src: url('/fonts/PlusJakartaSans-700.ttf') format('truetype');
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'PlusJakartaSans';
-  src: url('/fonts/PlusJakartaSans-800.ttf') format('truetype');
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-800.woff2') format('woff2');
   font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBMPlexMono';
+  src: url('/fonts/IBMPlexMono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBMPlexMono';
+  src: url('/fonts/IBMPlexMono-500.woff2') format('woff2');
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
@@ -47,38 +61,29 @@
 
   html, body {
     height: 100%;
-    font-family: "PlusJakartaSans", system-ui, sans-serif;
-    background-color: #F5F8FC;
-    color: #0B1526;
+    font-family: "Archivo", system-ui, sans-serif;
+    background-color: #F4F2EC;
+    color: #131C24;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-
-  /* Fond subtilement dégradé : lueur bleue en haut, cyan discret en bas —
-   * sert de base au dashboard (les cartes blanches ressortent dessus). */
-  body {
-    background-image:
-      radial-gradient(1000px 500px at 85% -10%, rgba(159, 194, 255, 0.28), transparent 60%),
-      radial-gradient(900px 480px at -10% 110%, rgba(0, 194, 255, 0.10), transparent 55%);
-    background-attachment: fixed;
+    overflow-x: clip;
   }
 
   ::selection {
-    background: #9FC2FF;
-    color: #001A44;
+    background: #B0CBD9;
+    color: #061A28;
   }
 
-  /* Accessibilité clavier : anneau visible mais discret sur les éléments
-   * interactifs, dans la couleur de la marque. */
-  :where(a, button, input, select, textarea, [role="button"]):focus-visible {
-    outline: 2px solid #0057FF;
+  /* Focus clavier : contour net, sans arrondi décoratif. */
+  :where(a, button, input, select, textarea, [role="button"], summary):focus-visible {
+    outline: 2px solid #174A66;
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
 
   input, select, textarea, button { font: inherit; }
 
-  /* Accessibilité : respecter la préférence de réduction d'animation */
+  /* Accessibilité : respecter la préférence de réduction d'animation. */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -90,58 +95,42 @@
 }
 
 @layer components {
-  /* Fond quadrillé discret façon "tour de contrôle" */
+  /* Filet technique discret (grille fine) pour les fonds sombres. */
   .bg-blueprint {
     background-image:
-      linear-gradient(to right, rgba(0, 87, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 87, 255, 0.05) 1px, transparent 1px);
-    background-size: 28px 28px;
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 
-  /* Élévation douce au survol, utilisée sur les cartes cliquables */
+  /* Survol sobre des cartes cliquables : bord seul, pas d'élévation. */
   .card-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
   }
   .card-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(11, 21, 38, 0.08);
-    border-color: #CFE0FF;
+    border-color: #7FA7BC;
   }
 }
 
-/* ── Animations maison ─────────────────────────────────────── */
-
-@keyframes float-slow {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(24px, -28px) scale(1.08); }
-}
-@keyframes float-slower {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(-30px, 24px) scale(1.05); }
-}
-.animate-float-slow  { animation: float-slow 16s ease-in-out infinite; }
-.animate-float-slower { animation: float-slower 22s ease-in-out infinite; }
-
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #C9D3E3; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #A8B4C9; }
+::-webkit-scrollbar-thumb { background: #CCC6B7; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #ADA593; }
 
 /* Toast override */
 .Toastify__toast {
-  border-radius: 12px !important;
-  font-family: "PlusJakartaSans", system-ui, sans-serif !important;
+  border-radius: 4px !important;
+  font-family: "Archivo", system-ui, sans-serif !important;
   font-size: 14px !important;
-  box-shadow: 0 8px 30px rgba(11, 21, 38, 0.12) !important;
+  box-shadow: 0 4px 18px rgba(6, 26, 40, 0.14) !important;
 }
 
 /* Leaflet fix */
-.leaflet-container { height: 100%; width: 100%; background: #EDF2FA; }
+.leaflet-container { height: 100%; width: 100%; background: #ECE9E1; }
 .leaflet-tile-pane { filter: saturate(0.72) brightness(1.05) contrast(0.98); }
 
-/* Halo pulsant autour de l'épingle de la carte (traceur suivi en temps réel).
- * Positionné sur la pointe de l'épingle = l'ancre du marqueur Leaflet. */
+/* Repère de position sur la carte (traceur suivi en temps réel). */
 .map-pin-pulse {
   position: absolute;
   left: 30px;
