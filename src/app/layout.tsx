@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://faucon.duckdns.org:8443'
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'https://faucon.duckdns.org'
   ),
   title: {
     template: '%s | Faucon',
