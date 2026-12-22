@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   ),
   title: {
     template: '%s | Faucon',
-    default: 'Faucon — Voir, surveiller, contrôler votre flotte',
+    default: 'Faucon — Suivi de conteneurs en temps réel',
   },
   description:
-    'Faucon connecte traceurs GPS, véhicules et équipes : position temps réel, alertes terrain, historique des trajets et diagnostic à distance. Conçu au Cameroun pour les flottes africaines.',
+    'Du port de Douala au dépôt : position en direct, alerte d’arrachement du traceur, historique des trajets et reprise hors réseau. La télématique pensée pour le Cameroun et l’Afrique centrale.',
   applicationName: 'Faucon',
   keywords: [
     'géolocalisation véhicule',
@@ -30,20 +30,34 @@ export const metadata: Metadata = {
     'alertes',
   ],
   openGraph: {
-    title: 'Faucon — Voir, surveiller, contrôler votre flotte',
+    title: 'Faucon — Suivi de conteneurs en temps réel',
     description:
-      'Position temps réel, alertes terrain et historique des trajets. Une plateforme web et mobile pensée pour les routes africaines.',
+      'Du port de Douala au dépôt : position en direct, alerte d’arrachement, historique des trajets et reprise hors réseau.',
     type: 'website',
     locale: 'fr_CM',
     siteName: 'Faucon',
-    images: [{ url: '/icon.png', width: 512, height: 512, alt: 'Faucon' }],
+    url: '/',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'Faucon — du port au dépôt, chaque conteneur reste en vue',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Faucon — Voir, surveiller, contrôler votre flotte',
+    title: 'Faucon — Suivi de conteneurs en temps réel',
     description:
-      'Le suivi de flotte pensé pour le terrain : temps réel, alertes, historique et diagnostic.',
-    images: ['/icon.png'],
+      'Du port de Douala au dépôt : position en direct, alerte d’arrachement, historique et reprise hors réseau.',
+    images: [
+      {
+        url: '/og-image.png',
+        alt: 'Faucon — du port au dépôt, chaque conteneur reste en vue',
+      },
+    ],
   },
   icons: {
     icon: [
